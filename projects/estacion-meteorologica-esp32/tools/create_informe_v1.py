@@ -46,6 +46,10 @@ def add_table(headers, rows):
 
 def add_code(path):
     for line in path.read_text(encoding="utf-8").splitlines():
+        if "thingSpeakApiKey" in line:
+            line = 'const char* thingSpeakApiKey = "REEMPLAZAR_API_KEY";'
+        if "supabaseApiKey" in line:
+            line = 'const char* supabaseApiKey = "REEMPLAZAR_SUPABASE_ANON_KEY";'
         p = doc.add_paragraph(style="No Spacing")
         p.paragraph_format.left_indent = Inches(0.25)
         p.paragraph_format.space_after = Pt(0)
