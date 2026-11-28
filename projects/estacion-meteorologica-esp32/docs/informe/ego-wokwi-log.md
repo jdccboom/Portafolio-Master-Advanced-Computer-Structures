@@ -42,3 +42,12 @@ Los scripts de automatización usados durante las rondas de ego se conservan en 
   - `evidencias/wokwi-simulation-attempt.png`
   - `evidencias/wokwi-after-canvas-click.png`
 - Estado: incidencia pendiente; no se considera todavía una validación funcional.
+
+### Paso 05 — Compilación local con PlatformIO
+
+- Se ejecutó `pio run` desde la carpeta del proyecto.
+- PlatformIO detectó la placa `esp32dev`, el framework Arduino y las librerías DHT.
+- Resultado: compilación exitosa.
+- Artefactos generados: `.pio/build/esp32dev/firmware.bin` y `.pio/build/esp32dev/firmware.elf`.
+- Uso de memoria: RAM 6.6%; Flash 20.7%.
+- Nota: fue necesario permitir el acceso de PlatformIO a su caché global porque está fuera del espacio de trabajo.
