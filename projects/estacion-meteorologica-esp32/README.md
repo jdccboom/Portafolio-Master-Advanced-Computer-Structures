@@ -36,6 +36,8 @@ DHT22 ──> ESP32 ── Wi-Fi ──> ThingSpeak
 - ThingSpeak
 - Arduino IDE o entorno compatible
 
+En ThingSpeak, `field1` corresponde a `Temperatura` y `field2` corresponde a `Humeda`.
+
 ## Organización del entorno
 
 El proyecto se desarrollará únicamente en **Wokwi Online**. La simulación pública será la fuente de verdad para el circuito, el firmware, las librerías y las evidencias del informe.

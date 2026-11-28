@@ -85,4 +85,5 @@ Los scripts de automatización usados durante las rondas de ego se conservan en 
 - Se agregó timeout de Wi-Fi para evitar ciclos infinitos.
 - Se agregaron prototipos y validaciones para la conexión HTTP con ThingSpeak.
 - La API key quedó como `REEMPLAZAR_API_KEY`; no se almacenan credenciales reales.
+- Las variables del sketch se ajustaron a `Temperatura` y `Humeda`; se envían como `field1` y `field2`.
 - Pendiente: pegar el sketch corregido en Wokwi después de retirar la clave expuesta y configurar la credencial de forma segura.

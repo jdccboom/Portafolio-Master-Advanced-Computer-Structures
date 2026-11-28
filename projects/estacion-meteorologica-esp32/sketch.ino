@@ -26,7 +26,7 @@ constexpr unsigned long MEASUREMENT_INTERVAL_MS = 20000;
 constexpr unsigned long WIFI_TIMEOUT_MS = 15000;
 
 void connectToWiFi();
-void enviarThingSpeak(float temperature, float humidity);
+void enviarThingSpeak(float Temperatura, float Humeda);
 
 void setup() {
   Serial.begin(115200);
@@ -37,18 +37,18 @@ void setup() {
 
 void loop() {
   const TempAndHumidity data = dhtSensor.getTempAndHumidity();
-  const float temperature = data.temperature;
-  const float humidity = data.humidity;
+  const float Temperatura = data.temperature;
+  const float Humeda = data.humidity;
 
-  if (isnan(temperature) || isnan(humidity)) {
+  if (isnan(Temperatura) || isnan(Humeda)) {
     Serial.println("Error leyendo DHT22");
     delay(MEASUREMENT_INTERVAL_MS);
     return;
   }
 
   Serial.println("====================");
-  Serial.printf("Temperatura: %.2f C\n", temperature);
-  Serial.printf("Humedad: %.2f %%\n", humidity);
+  Serial.printf("Temperatura: %.2f C\n", Temperatura);
+  Serial.printf("Humeda: %.2f %%\n", Humeda);
 
   if (WiFi.status() != WL_CONNECTED) {
     Serial.println("WiFi desconectado; intentando reconectar");
@@ -56,7 +56,7 @@ void loop() {
   }
 
   if (WiFi.status() == WL_CONNECTED && String(thingSpeakApiKey) != "REEMPLAZAR_API_KEY") {
-    enviarThingSpeak(temperature, humidity);
+    enviarThingSpeak(Temperatura, Humeda);
   } else if (String(thingSpeakApiKey) == "REEMPLAZAR_API_KEY") {
     Serial.println("ThingSpeak omitido: falta configurar la API key");
   }
@@ -83,14 +83,14 @@ void connectToWiFi() {
   }
 }
 
-void enviarThingSpeak(float temperature, float humidity) {
+void enviarThingSpeak(float Temperatura, float Humeda) {
   WiFiClientSecure client;
   client.setInsecure(); // Solo para la simulación de Wokwi.
 
   HTTPClient http;
   String url = String(thingSpeakUrl) + "?api_key=" + thingSpeakApiKey +
-               "&field1=" + String(temperature, 2) +
-               "&field2=" + String(humidity, 2);
+               "&field1=" + String(Temperatura, 2) +
+               "&field2=" + String(Humeda, 2);
 
   if (!http.begin(client, url)) {
     Serial.println("No se pudo iniciar la conexión con ThingSpeak");
