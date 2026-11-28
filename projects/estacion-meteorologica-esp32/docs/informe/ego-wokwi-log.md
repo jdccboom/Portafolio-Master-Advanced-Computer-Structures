@@ -96,3 +96,11 @@ Los scripts de automatización usados durante las rondas de ego se conservan en 
 - Evidencia final recortada, sin el editor ni la credencial visible: `evidencias/wokwi-evidencia-monitor-serial-recortada.png`.
 - Evidencias auxiliares del estado completo: `evidencias/wokwi-evidencia-estado-actual.png` y `evidencias/wokwi-monitor-serial-funcionando.png`.
 - Nota de seguridad: la clave de ThingSpeak aún aparece en el sketch público observado en Wokwi. Debe rotarse y reemplazarse por un mecanismo seguro antes de publicar la versión definitiva.
+
+### Paso 11 — Crear proyecto Wokwi separado para Supabase
+
+- Se creó un segundo proyecto público para separar la validación de Supabase del proyecto base.
+- Nombre: `Estacion Meteorologica ESP32 Supabase`.
+- URL pública: https://wokwi.com/projects/481974682365171713
+- El proyecto quedó creado desde la plantilla ESP32 y se continuará con la carga del circuito DHT22, las librerías y el firmware de persistencia.
+- No se cargaron API keys durante la creación.
