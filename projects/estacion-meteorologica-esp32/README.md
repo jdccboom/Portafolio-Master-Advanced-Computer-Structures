@@ -38,38 +38,29 @@ DHT22 ──> ESP32 ── Wi-Fi ──> ThingSpeak
 
 ## Organización del entorno
 
-El proyecto tendrá dos formas de ejecución, con Wokwi como referencia reproducible:
+El proyecto se desarrollará únicamente en **Wokwi Online**. La simulación pública será la fuente de verdad para el circuito, el firmware, las librerías y las evidencias del informe.
 
-### Entorno principal: Wokwi
+### Entorno de trabajo: Wokwi Online
 
-Wokwi permitirá validar el circuito y el comportamiento del programa sin depender inicialmente de hardware físico. La configuración deberá quedar dentro del proyecto:
+Wokwi permitirá validar el circuito y el comportamiento del programa sin depender de hardware físico. La configuración se mantendrá dentro del proyecto público:
 
 ```text
 estacion-meteorologica-esp32/
 ├── README.md
-├── platformio.ini          # placa, framework y versiones de librerías
-├── src/main.cpp            # programa del ESP32
-├── diagram.json            # circuito ESP32 + DHT22 en Wokwi
-├── wokwi.toml              # firmware compilado que ejecuta Wokwi
+├── sketch.ino              # programa del ESP32 en Wokwi
+├── diagram.json            # circuito ESP32 + DHT22
 ├── libraries.txt           # librerías usadas por Wokwi
 ├── docs/                   # arquitectura, capturas y resultados
 └── .env.example            # parámetros de configuración sin secretos
 ```
-
-### Entorno local: PlatformIO
-
-PlatformIO será el compilador local de referencia. La configuración queda declarada en `platformio.ini`, incluyendo la plataforma ESP32, la placa `esp32dev`, el framework Arduino, la velocidad del monitor serial y las versiones de las librerías. También permitirá compilar y cargar el programa cuando exista hardware físico.
-
-Arduino IDE o Arduino CLI pueden utilizarse como alternativas, pero cualquier diferencia de versiones o configuración deberá documentarse.
 
 ## Dependencias
 
 ### Software
 
 - Wokwi para la simulación.
-- PlatformIO para VS Code o PlatformIO CLI para compilación local.
-- Core de placas ESP32 para Arduino.
-- Git para control de versiones.
+- Wokwi Online.
+- Git para control de versiones y registro del proyecto.
 - Postman, únicamente para validar o consultar la API de ThingSpeak si resulta necesario.
 
 ### Librerías del firmware
@@ -79,19 +70,17 @@ Arduino IDE o Arduino CLI pueden utilizarse como alternativas, pero cualquier di
 - `WiFi`, incluida en el core ESP32.
 - `HTTPClient`, incluida en el core ESP32, para publicar datos mediante HTTP.
 
-Las versiones están fijadas inicialmente en `platformio.ini`. `libraries.txt` conserva los nombres de las mismas librerías para que Wokwi pueda resolverlas al trabajar con su flujo de compilación.
+`libraries.txt` conserva las librerías que Wokwi debe instalar para compilar el sketch online.
 
-## Comandos de trabajo
+## Flujo de ejecución en Wokwi
 
-Ejecutar desde la carpeta del proyecto:
+1. Abrir el [proyecto público de Wokwi](https://wokwi.com/projects/481969178598931457).
+2. Revisar `sketch.ino`, `diagram.json` y `libraries.txt` dentro del editor online.
+3. Iniciar la simulación con el control de reproducción de Wokwi.
+4. Observar el circuito y el monitor serial.
+5. Modificar los valores del DHT22 y registrar las lecturas para el informe.
 
-```bash
-pio run                         # compilar el firmware
-pio run -t clean                # limpiar artefactos locales
-pio device monitor -b 115200   # monitor serial con hardware físico
-```
-
-Después de compilar, iniciar el simulador desde VS Code con **Wokwi: Start Simulator** y seleccionar `diagram.json`. Wokwi no compila el programa: carga el firmware indicado por `wokwi.toml`, por eso la compilación debe realizarse antes de iniciar la simulación.
+Los archivos de PlatformIO que existen en la carpeta se conservan como historial de una configuración anterior, pero no forman parte del flujo activo ni son necesarios para ejecutar el proyecto en Wokwi Online.
 
 ## Configuración y secretos
 
@@ -115,7 +104,7 @@ No se deben escribir claves reales en `sketch.ino`, capturas, colecciones de Pos
 - [ ] Confirmar los campos del canal: temperatura, humedad y, si aplica, estado de conexión.
 - [ ] Definir el comportamiento ante lecturas inválidas o pérdida de Wi-Fi.
 - [ ] Fijar versiones del core ESP32 y de las librerías.
-- [x] Crear la configuración inicial de PlatformIO y Wokwi.
+- [x] Crear el proyecto público y la configuración inicial de Wokwi.
 - [x] Crear el circuito inicial ESP32 + DHT22.
 - [ ] Compilar y ejecutar la primera simulación.
 - [ ] Verificar el cableado y la lectura del sensor.

@@ -18,8 +18,7 @@ Desarrollar una estación meteorológica IoT capaz de capturar temperatura y hum
 ### Tecnologías utilizadas
 
 - ESP32 y sensor DHT22.
-- Wokwi para la simulación reproducible.
-- PlatformIO/Arduino para compilar el firmware.
+- Wokwi Online para la simulación, compilación y ejecución reproducible.
 - Wi-Fi para la comunicación del dispositivo.
 - ThingSpeak para visualización pública.
 - Supabase para persistencia de registros.
@@ -39,9 +38,9 @@ DHT22 → ESP32 → Wi-Fi → ThingSpeak
 
 ### Procedimiento
 
-1. Compilar el firmware con PlatformIO.
-2. Abrir `diagram.json` en Wokwi.
-3. Ejecutar la simulación.
+1. Abrir el proyecto público en Wokwi Online.
+2. Revisar `sketch.ino`, `diagram.json` y `libraries.txt`.
+3. Ejecutar la simulación desde el editor de Wokwi.
 4. Modificar los valores simulados del DHT22.
 5. Registrar las lecturas en el monitor serial.
 
@@ -53,7 +52,7 @@ DHT22 → ESP32 → Wi-Fi → ThingSpeak
 
 El informe final debe incluir como texto, sin secretos:
 
-- `src/main.cpp` o `sketch.ino`.
+- `sketch.ino`.
 - `diagram.json`.
 - `libraries.txt`.
 - Cualquier archivo adicional utilizado.

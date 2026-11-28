@@ -51,3 +51,14 @@ Los scripts de automatización usados durante las rondas de ego se conservan en 
 - Artefactos generados: `.pio/build/esp32dev/firmware.bin` y `.pio/build/esp32dev/firmware.elf`.
 - Uso de memoria: RAM 6.6%; Flash 20.7%.
 - Nota: fue necesario permitir el acceso de PlatformIO a su caché global porque está fuera del espacio de trabajo.
+
+### Decisión — Wokwi Online como único entorno activo
+
+- PlatformIO queda fuera del flujo de trabajo del proyecto.
+- La ejecución, compilación, simulación y captura de evidencias se realizarán únicamente en Wokwi Online.
+- Los archivos de PlatformIO se conservan como historial, pero no son requisito para continuar.
+
+### Paso 06 — Inicio del paso 3 del informe
+
+- Objetivo: ejecutar la simulación pública, validar el circuito y capturar el monitor serial.
+- Estado: en progreso.
