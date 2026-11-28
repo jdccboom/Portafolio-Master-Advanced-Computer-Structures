@@ -77,3 +77,12 @@ Los scripts de automatización usados durante las rondas de ego se conservan en 
 - La clave de escritura todavía aparece visible dentro del sketch público de Wokwi.
 - Se entregó el control al usuario para retirarla o reemplazarla.
 - No se continuará con instalación de librerías ni ejecución hasta que la credencial deje de estar expuesta.
+
+### Paso 09 — Sketch Wokwi corregido
+
+- Se agregó `sketch.ino` como fuente local de referencia para Wokwi.
+- Se cambió la dependencia a `DHT sensor library for ESPx`, compatible con `DHTesp.h`.
+- Se agregó timeout de Wi-Fi para evitar ciclos infinitos.
+- Se agregaron prototipos y validaciones para la conexión HTTP con ThingSpeak.
+- La API key quedó como `REEMPLAZAR_API_KEY`; no se almacenan credenciales reales.
+- Pendiente: pegar el sketch corregido en Wokwi después de retirar la clave expuesta y configurar la credencial de forma segura.
