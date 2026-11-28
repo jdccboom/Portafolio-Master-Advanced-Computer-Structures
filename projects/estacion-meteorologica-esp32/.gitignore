@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+
+# Configuración local y credenciales
+wokwi.toml
+secrets.h
+
+# Artefactos de compilación
+.pio/
+build/
+*.elf
+*.bin
+*.hex
+

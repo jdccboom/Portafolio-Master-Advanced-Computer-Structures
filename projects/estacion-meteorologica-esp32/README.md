@@ -36,6 +36,82 @@ DHT22 ──> ESP32 ── Wi-Fi ──> ThingSpeak
 - ThingSpeak
 - Arduino IDE o entorno compatible
 
+## Organización del entorno
+
+El proyecto tendrá dos formas de ejecución, con Wokwi como referencia reproducible:
+
+### Entorno principal: Wokwi
+
+Wokwi permitirá validar el circuito y el comportamiento del programa sin depender inicialmente de hardware físico. La configuración deberá quedar dentro del proyecto:
+
+```text
+estacion-meteorologica-esp32/
+├── README.md
+├── sketch.ino              # programa del ESP32
+├── diagram.json            # circuito ESP32 + DHT22 en Wokwi
+├── libraries.txt           # librerías usadas por Wokwi
+├── docs/                   # arquitectura, capturas y resultados
+└── .env.example            # parámetros de configuración sin secretos
+```
+
+### Entorno local opcional: Arduino IDE o Arduino CLI
+
+Se podrá compilar y cargar el programa localmente cuando exista hardware físico. Para evitar diferencias entre entornos, se deben registrar la placa seleccionada, la versión del core ESP32 y las versiones de las librerías.
+
+## Dependencias
+
+### Software
+
+- Wokwi para la simulación.
+- Arduino IDE 2.x o Arduino CLI para compilación local.
+- Core de placas ESP32 para Arduino.
+- Git para control de versiones.
+- Postman, únicamente para validar o consultar la API de ThingSpeak si resulta necesario.
+
+### Librerías del firmware
+
+- `DHT sensor library`, para leer temperatura y humedad.
+- `Adafruit Unified Sensor`, dependencia de la librería DHT.
+- `WiFi`, incluida en el core ESP32.
+- `HTTPClient`, incluida en el core ESP32, para publicar datos mediante HTTP.
+
+Las versiones exactas se fijarán después de compilar el primer sketch. La lista final debe quedar declarada en `libraries.txt` y/o en la documentación de instalación.
+
+## Configuración y secretos
+
+La configuración debe separar valores públicos de credenciales:
+
+| Parámetro | Uso | ¿Se versiona? |
+|---|---|:---:|
+| Nombre de red Wi-Fi de simulación | Conectar el ESP32 en Wokwi | Sí, si no es una credencial real |
+| Contraseña de Wi-Fi real | Conectar hardware físico | No |
+| `THINGSPEAK_CHANNEL_ID` | Identificar el canal | Sí, si se considera público |
+| `THINGSPEAK_WRITE_API_KEY` | Publicar lecturas | No |
+| Intervalo de envío | Controlar la frecuencia de publicación | Sí |
+
+No se deben escribir claves reales en `sketch.ino`, capturas, colecciones de Postman ni commits. Se preparará un `.env.example` con nombres de variables y valores ficticios, y los archivos locales con secretos deberán quedar fuera del control de versiones.
+
+## Decisiones pendientes antes de implementar
+
+- [ ] Confirmar los pines del DHT22 y el modelo exacto de placa ESP32.
+- [ ] Definir el intervalo de lectura y el intervalo de publicación a ThingSpeak.
+- [ ] Decidir si la publicación se hará por HTTP directo desde el ESP32 o mediante una API intermedia.
+- [ ] Confirmar los campos del canal: temperatura, humedad y, si aplica, estado de conexión.
+- [ ] Definir el comportamiento ante lecturas inválidas o pérdida de Wi-Fi.
+- [ ] Fijar versiones del core ESP32 y de las librerías.
+- [ ] Crear el diagrama Wokwi y verificar el cableado.
+- [ ] Decidir qué evidencias se conservarán: serial monitor, gráficas de ThingSpeak, capturas y respuestas de API.
+
+## Criterios de validación
+
+El proyecto podrá pasar de planificación a implementación validada cuando:
+
+1. El circuito compile y simule correctamente en Wokwi.
+2. El monitor serial muestre lecturas válidas de temperatura y humedad.
+3. ThingSpeak reciba datos en el canal configurado.
+4. Se documente al menos una evidencia de cada validación.
+5. El proyecto pueda ejecutarse siguiendo únicamente este README y el archivo `.env.example`.
+
 ## Material de referencia
 
 El material de estudio se encuentra en la carpeta `Semana 2/` del espacio de trabajo:
@@ -47,6 +123,7 @@ El material de estudio se encuentra en la carpeta `Semana 2/` del espacio de tra
 ## Próximos pasos
 
 - [ ] Revisar la guía práctica y definir el circuito.
+- [ ] Preparar `diagram.json`, `libraries.txt` y `.env.example`.
 - [ ] Crear el código inicial del ESP32.
 - [ ] Ejecutar la simulación en Wokwi.
 - [ ] Configurar el canal y las credenciales de ThingSpeak mediante variables seguras.
