@@ -48,6 +48,8 @@ DHT22 → ESP32 → Wi-Fi → ThingSpeak
 **Captura del circuito completo:** preliminar; el canvas de ego permanece negro.  
 **Captura del monitor serial:** pendiente.
 
+> Incidencia de seguridad: el sketch público contiene una clave de escritura de ThingSpeak. La integración no debe continuar hasta rotar esa clave y retirar la credencial del código público.
+
 ## 4. Código fuente
 
 El informe final debe incluir como texto, sin secretos:

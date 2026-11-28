@@ -62,3 +62,12 @@ Los scripts de automatización usados durante las rondas de ego se conservan en 
 
 - Objetivo: ejecutar la simulación pública, validar el circuito y capturar el monitor serial.
 - Estado: en progreso.
+
+### Paso 07 — Primer intento de compilación en Wokwi Online
+
+- La simulación llegó al compilador de Wokwi.
+- Error encontrado: falta la librería `DHTesp.h`.
+- Wokwi ofreció instalar `DHT sensor library for ESPx`.
+- Antes de instalarla se detectó una clave de escritura de ThingSpeak dentro del sketch público.
+- Acción de seguridad: se detuvo la instalación y recompilación para no transmitir una credencial expuesta.
+- Pendiente: rotar la clave en ThingSpeak, retirar la credencial del código público y definir una configuración segura para la integración.
