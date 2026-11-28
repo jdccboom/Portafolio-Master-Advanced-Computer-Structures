@@ -71,3 +71,9 @@ Los scripts de automatización usados durante las rondas de ego se conservan en 
 - Antes de instalarla se detectó una clave de escritura de ThingSpeak dentro del sketch público.
 - Acción de seguridad: se detuvo la instalación y recompilación para no transmitir una credencial expuesta.
 - Pendiente: rotar la clave en ThingSpeak, retirar la credencial del código público y definir una configuración segura para la integración.
+
+### Paso 08 — Revisión de variables ThingSpeak
+
+- La clave de escritura todavía aparece visible dentro del sketch público de Wokwi.
+- Se entregó el control al usuario para retirarla o reemplazarla.
+- No se continuará con instalación de librerías ni ejecución hasta que la credencial deje de estar expuesta.
