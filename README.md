@@ -31,11 +31,26 @@ La idea es convertir cada semana de estudio en una evidencia concreta: un protot
 
 ## Proyectos
 
-_Los proyectos se irán incorporando a medida que avance la materia._
+Los proyectos se organizan como entregables independientes y se desarrollan en ramas `feature` propias.
 
 | Proyecto | Descripción | Tecnologías |
 |---|---|---|
-| Próximamente | Espacio reservado para el primer proyecto documentado | ESP32 · IoT · Cloud |
+| [Estación meteorológica ESP32](projects/estacion-meteorologica-esp32/) | Lectura de temperatura y humedad con publicación en ThingSpeak | ESP32 · DHT22 · Wokwi · ThingSpeak |
+
+## Flujo de trabajo estándar
+
+Este es el flujo que seguiremos para cada proyecto de la materia:
+
+1. **Estudiar:** revisar el material y la guía de la semana correspondiente.
+2. **Planificar:** definir el objetivo, alcance, arquitectura y criterios de validación.
+3. **Crear rama:** trabajar en `feature/<nombre-del-proyecto>`; no desarrollar directamente en `main`.
+4. **Construir:** implementar el prototipo manteniendo código, documentación, datos y evidencias organizados.
+5. **Validar:** ejecutar pruebas o una demostración manual y registrar los resultados.
+6. **Documentar:** completar el README del proyecto con arquitectura, instalación, uso, resultados y aprendizajes.
+7. **Revisar:** comprobar que el proyecto se entienda y pueda reproducirse desde cero.
+8. **Integrar:** hacer commit con un mensaje descriptivo y fusionar la rama en `main` cuando el proyecto esté validado.
+
+La carpeta del proyecto debe conservar la evidencia suficiente para entender qué se hizo, por qué se tomaron las decisiones técnicas y cómo repetir la demostración.
 
 ## Tecnologías exploradas
 
@@ -61,6 +76,8 @@ proyecto/
 ## Próximos pasos
 
 - [ ] Crear la primera carpeta de proyecto dentro del portafolio.
+- [x] Definir el flujo estándar de trabajo.
+- [x] Crear la ficha inicial del proyecto de la Semana 2.
 - [ ] Añadir el diagrama de arquitectura y las instrucciones de ejecución.
 - [ ] Documentar resultados y aprendizajes por semana.
 - [ ] Incorporar pruebas, capturas y enlaces a demostraciones.
