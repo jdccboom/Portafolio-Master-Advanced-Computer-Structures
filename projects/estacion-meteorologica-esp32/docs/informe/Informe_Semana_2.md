@@ -25,14 +25,16 @@ Desarrollar una estación meteorológica IoT capaz de capturar temperatura y hum
 
 ## 2. Diagrama de arquitectura
 
-El diagrama final debe elaborarse en draw.io e incluir:
+El diagrama editable fue elaborado en draw.io e incluye:
 
 ```text
 DHT22 → ESP32 → Wi-Fi → ThingSpeak
                     └→ Supabase
 ```
 
-**Evidencia pendiente:** insertar captura o exportación del diagrama draw.io.
+**Archivo editable:** [arquitectura.drawio](../arquitectura/arquitectura.drawio).
+
+El ESP32 ejecuta el programa dentro de Wokwi Online, lee el DHT22 y transmite las mediciones por Wi-Fi. ThingSpeak recibe los campos `Temperatura` y `Humeda` para visualización; Supabase queda destinado a la persistencia histórica con fecha y hora.
 
 ## 3. Simulación en Wokwi
 
@@ -118,7 +120,7 @@ Pendiente de completar después de validar la simulación, la publicación en Th
 |---|---|:---:|
 | Portada | Este informe | 🟡 |
 | Descripción del proyecto | Sección 1 | ✅ |
-| Arquitectura draw.io | `docs/arquitectura/` | 🔴 |
+| Arquitectura draw.io | `docs/arquitectura/arquitectura.drawio` | ✅ |
 | Circuito Wokwi | `evidencias/wokwi-evidencia-monitor-serial-recortada.png` | ✅ |
 | Monitor serial | `evidencias/wokwi-evidencia-monitor-serial-recortada.png` | ✅ |
 | Código fuente | Archivos del proyecto | 🟡 |

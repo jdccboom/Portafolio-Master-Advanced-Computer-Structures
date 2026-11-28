@@ -1,0 +1,21 @@
+<mxfile host="app.diagrams.net" modified="2026-11-28T00:00:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="weather-architecture" name="Arquitectura">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1600" pageHeight="900">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Estación meteorológica IoT — Arquitectura" style="text;html=1;align=center;fontSize=24;fontStyle=1;fontColor=#17324D" vertex="1" parent="1"><mxGeometry x="390" y="30" width="820" height="50" as="geometry"/></mxCell>
+        <mxCell id="sensor" value="DHT22&#xa;Sensor de temperatura&#xa;y humedad" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;strokeWidth=2;fontSize=16;fontColor=#1B5E20" vertex="1" parent="1"><mxGeometry x="60" y="270" width="220" height="110" as="geometry"/></mxCell>
+        <mxCell id="esp32" value="ESP32&#xa;Lectura del sensor&#xa;Control del ciclo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1E88E5;strokeWidth=2;fontSize=16;fontColor=#0D47A1" vertex="1" parent="1"><mxGeometry x="390" y="245" width="240" height="160" as="geometry"/></mxCell>
+        <mxCell id="wokwi" value="Wokwi Online&#xa;Simulación reproducible&#xa;sketch.ino · diagram.json · libraries.txt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#FB8C00;strokeWidth=2;fontSize=15;fontColor=#E65100" vertex="1" parent="1"><mxGeometry x="350" y="560" width="320" height="120" as="geometry"/></mxCell>
+        <mxCell id="wifi" value="Wi-Fi&#xa;Wokwi-GUEST" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#8E24AA;strokeWidth=2;fontSize=16;fontColor=#4A148C" vertex="1" parent="1"><mxGeometry x="760" y="270" width="180" height="110" as="geometry"/></mxCell>
+        <mxCell id="thingspeak" value="ThingSpeak&#xa;Visualización de series&#xa;field1: Temperatura&#xa;field2: Humeda" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F7FA;strokeColor=#00ACC1;strokeWidth=2;fontSize=15;fontColor=#006064" vertex="1" parent="1"><mxGeometry x="1080" y="180" width="270" height="140" as="geometry"/></mxCell>
+        <mxCell id="supabase" value="Supabase&#xa;Persistencia de mediciones&#xa;temperature · humidity · measured_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F8E9;strokeColor=#7CB342;strokeWidth=2;fontSize=15;fontColor=#33691E" vertex="1" parent="1"><mxGeometry x="1080" y="400" width="270" height="140" as="geometry"/></mxCell>
+        <mxCell id="e1" value="datos" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=2;strokeColor=#43A047" edge="1" parent="1" source="sensor" target="esp32"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="HTTPS / Wi-Fi" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=2;strokeColor=#8E24AA" edge="1" parent="1" source="esp32" target="wifi"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="API update" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=2;strokeColor=#00ACC1" edge="1" parent="1" source="wifi" target="thingspeak"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="registros" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=2;strokeColor=#7CB342" edge="1" parent="1" source="wifi" target="supabase"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="ejecuta" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeWidth=2;strokeColor=#FB8C00" edge="1" parent="1" source="wokwi" target="esp32"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
