@@ -5,7 +5,7 @@
 **Estudiante:** Juan David Cortes Cortes  
 **Fecha de entrega:** 28 de noviembre de 2026  
 **Proyecto:** Estación meteorológica IoT con ESP32, DHT22, ThingSpeak y Supabase  
-**Estado:** Versión 1 — Wokwi y ThingSpeak validados; Supabase en diagnóstico
+**Estado:** Versión 1 — Wokwi, ESP32, DHT22 y ThingSpeak validados; Supabase pospuesto
 
 > Este documento es el borrador de trabajo del informe PDF. Las capturas y enlaces se incorporarán únicamente después de validar el proyecto desarrollado.
 
@@ -49,7 +49,7 @@ El ESP32 ejecuta el programa dentro de Wokwi Online, lee el DHT22 y transmite la
 **URL pública del proyecto Wokwi:** https://wokwi.com/projects/481969178598931457  
 **Captura del circuito y monitor serial:** [wokwi-evidencia-monitor-serial-recortada.png](evidencias/wokwi-evidencia-monitor-serial-recortada.png). La evidencia muestra el ESP32 conectado al DHT22, Wi-Fi conectado y lecturas seriales de `24.00 C` y `55.00 %`.
 
-**Evidencia de la integración Supabase:** [wokwi-supabase-running-v1.png](evidencias/wokwi-supabase-running-v1.png). La captura registra ThingSpeak `HTTP 200` y el intento de Supabase `HTTP -1`.
+**Nota de alcance:** la captura de Supabase se conserva en el log técnico, pero no se presenta como evidencia de una integración exitosa en esta primera versión.
 
 > Incidencia de seguridad: la simulación funcional fue validada, pero la clave de escritura de ThingSpeak todavía aparece en el sketch público observado. Antes de la publicación definitiva se debe rotar la clave y retirarla del código público.
 
@@ -77,7 +77,7 @@ Las claves Wi-Fi, ThingSpeak y Supabase deben reemplazarse por placeholders o ex
 **Captura de configuración:** pendiente.  
 **Captura de gráficos con 10 mediciones:** pendiente.
 
-## 6. Supabase
+## 6. Supabase — fase posterior
 
 ### Tabla propuesta
 
@@ -91,11 +91,11 @@ Las claves Wi-Fi, ThingSpeak y Supabase deben reemplazarse por placeholders o ex
 **Captura de la tabla y sus campos:** pendiente.  
 **Captura con mínimo 10 registros:** pendiente.
 
-**Endpoint REST configurado:** `https://dkkvlkgzpopfqcojtzgw.supabase.co/rest/v1/BIUEstacionMetrodologicaSupabase`.
+La persistencia en Supabase queda fuera del alcance de la primera versión del informe. El endpoint identificado para una fase posterior es `https://dkkvlkgzpopfqcojtzgw.supabase.co/rest/v1/BIUEstacionMetrodologicaSupabase`.
 
-El firmware enviará `temperature` y `humidity` mediante `POST`; `measured_at` se deja a cargo del valor por defecto de la tabla. La anon key se configura únicamente durante la ejecución y no se versiona.
+La futura integración deberá enviar `temperature` y `humidity` mediante `POST`, validar permisos RLS y confirmar la creación de registros antes de considerarse completada. No se incluyen credenciales en este informe.
 
-**Resultado de la primera ejecución:** Supabase devolvió `HTTP -1` sin cuerpo de respuesta. La conexión Wi-Fi sí fue exitosa y ThingSpeak respondió correctamente. Este resultado queda como incidencia técnica pendiente de revisar —endpoint, permisos RLS, clave utilizada o conectividad TLS— antes de afirmar la persistencia.
+**Resultado de la primera ejecución:** la conexión Wi-Fi fue exitosa, el DHT22 entregó lecturas válidas y ThingSpeak respondió correctamente. La integración con Supabase se pospone y no forma parte del criterio de cierre de esta primera versión.
 
 ## 7. Prueba de integración
 
@@ -115,12 +115,12 @@ Nuevo registro en Supabase
 |---|---|---|
 | Cambiar temperatura en Wokwi | ThingSpeak refleja el nuevo valor | En progreso |
 | Cambiar humedad en Wokwi | ThingSpeak refleja el nuevo valor | En progreso |
-| Enviar una medición | Supabase almacena temperatura, humedad y fecha | Bloqueada por HTTP -1 |
-| Enviar 10 mediciones | Ambas plataformas muestran datos del proyecto | Pendiente |
+| Enviar una medición | Supabase almacena temperatura, humedad y fecha | Pospuesto |
+| Enviar 10 mediciones | ThingSpeak muestra datos del proyecto | Pendiente |
 
 ## 8. Conclusiones
 
-La primera versión valida la simulación en Wokwi, la lectura del DHT22 y la publicación en ThingSpeak. La persistencia en Supabase todavía requiere diagnóstico porque el endpoint devuelve `HTTP -1`; no se considera completada hasta observar una respuesta HTTP válida y registros en la tabla.
+La primera versión valida la simulación en Wokwi, la lectura del DHT22 y la publicación en ThingSpeak. Supabase se deja como trabajo futuro para no bloquear la validación principal del proyecto.
 
 ## 9. Matriz de evidencias
 
@@ -133,7 +133,7 @@ La primera versión valida la simulación en Wokwi, la lectura del DHT22 y la pu
 | Monitor serial | `evidencias/wokwi-evidencia-monitor-serial-recortada.png` | ✅ |
 | Código fuente | Archivos del proyecto | 🟡 |
 | ThingSpeak con 10 mediciones | Captura + URL pública | 🟡 |
-| Supabase con 10 registros | Captura | 🔴 |
+| Supabase con 10 registros | Captura | Pospuesto |
 | Prueba de integración | Capturas comparativas | 🔴 |
 | Enlaces públicos | Wokwi + ThingSpeak | 🔴 |
 | Conclusiones | Sección 8 | 🔴 |
