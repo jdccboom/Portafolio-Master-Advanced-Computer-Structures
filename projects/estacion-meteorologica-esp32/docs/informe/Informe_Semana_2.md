@@ -45,8 +45,8 @@ DHT22 → ESP32 → Wi-Fi → ThingSpeak
 4. Modificar los valores simulados del DHT22.
 5. Registrar las lecturas en el monitor serial.
 
-**URL pública del proyecto Wokwi:** pendiente.  
-**Captura del circuito completo:** pendiente.  
+**URL pública del proyecto Wokwi:** https://wokwi.com/projects/481969178598931457  
+**Captura del circuito completo:** preliminar; el canvas de ego permanece negro.  
 **Captura del monitor serial:** pendiente.
 
 ## 4. Código fuente
