@@ -5,7 +5,7 @@
 **Estudiante:** Juan David Cortes Cortes  
 **Fecha de entrega:** 28 de noviembre de 2026  
 **Proyecto:** Estación meteorológica IoT con ESP32, DHT22, ThingSpeak y Supabase  
-**Estado:** Simulación Wokwi validada; integración completa en construcción
+**Estado:** Versión 1 — Wokwi y ThingSpeak validados; Supabase en diagnóstico
 
 > Este documento es el borrador de trabajo del informe PDF. Las capturas y enlaces se incorporarán únicamente después de validar el proyecto desarrollado.
 
@@ -48,6 +48,8 @@ El ESP32 ejecuta el programa dentro de Wokwi Online, lee el DHT22 y transmite la
 
 **URL pública del proyecto Wokwi:** https://wokwi.com/projects/481969178598931457  
 **Captura del circuito y monitor serial:** [wokwi-evidencia-monitor-serial-recortada.png](evidencias/wokwi-evidencia-monitor-serial-recortada.png). La evidencia muestra el ESP32 conectado al DHT22, Wi-Fi conectado y lecturas seriales de `24.00 C` y `55.00 %`.
+
+**Evidencia de la integración Supabase:** [wokwi-supabase-running-v1.png](evidencias/wokwi-supabase-running-v1.png). La captura registra ThingSpeak `HTTP 200` y el intento de Supabase `HTTP -1`.
 
 > Incidencia de seguridad: la simulación funcional fue validada, pero la clave de escritura de ThingSpeak todavía aparece en el sketch público observado. Antes de la publicación definitiva se debe rotar la clave y retirarla del código público.
 
@@ -93,6 +95,8 @@ Las claves Wi-Fi, ThingSpeak y Supabase deben reemplazarse por placeholders o ex
 
 El firmware enviará `temperature` y `humidity` mediante `POST`; `measured_at` se deja a cargo del valor por defecto de la tabla. La anon key se configura únicamente durante la ejecución y no se versiona.
 
+**Resultado de la primera ejecución:** Supabase devolvió `HTTP -1` sin cuerpo de respuesta. La conexión Wi-Fi sí fue exitosa y ThingSpeak respondió correctamente. Este resultado queda como incidencia técnica pendiente de revisar —endpoint, permisos RLS, clave utilizada o conectividad TLS— antes de afirmar la persistencia.
+
 ## 7. Prueba de integración
 
 La prueba debe demostrar la siguiente secuencia:
@@ -109,14 +113,14 @@ Nuevo registro en Supabase
 
 | Prueba | Resultado esperado | Evidencia |
 |---|---|---|
-| Cambiar temperatura en Wokwi | ThingSpeak refleja el nuevo valor | Pendiente |
-| Cambiar humedad en Wokwi | ThingSpeak refleja el nuevo valor | Pendiente |
-| Enviar una medición | Supabase almacena temperatura, humedad y fecha | Pendiente |
+| Cambiar temperatura en Wokwi | ThingSpeak refleja el nuevo valor | En progreso |
+| Cambiar humedad en Wokwi | ThingSpeak refleja el nuevo valor | En progreso |
+| Enviar una medición | Supabase almacena temperatura, humedad y fecha | Bloqueada por HTTP -1 |
 | Enviar 10 mediciones | Ambas plataformas muestran datos del proyecto | Pendiente |
 
 ## 8. Conclusiones
 
-Pendiente de completar después de validar la simulación, la publicación en ThingSpeak y el almacenamiento en Supabase. Se describirán los resultados, las dificultades encontradas y las decisiones tomadas para resolverlas.
+La primera versión valida la simulación en Wokwi, la lectura del DHT22 y la publicación en ThingSpeak. La persistencia en Supabase todavía requiere diagnóstico porque el endpoint devuelve `HTTP -1`; no se considera completada hasta observar una respuesta HTTP válida y registros en la tabla.
 
 ## 9. Matriz de evidencias
 
@@ -128,7 +132,7 @@ Pendiente de completar después de validar la simulación, la publicación en Th
 | Circuito Wokwi | `evidencias/wokwi-evidencia-monitor-serial-recortada.png` | ✅ |
 | Monitor serial | `evidencias/wokwi-evidencia-monitor-serial-recortada.png` | ✅ |
 | Código fuente | Archivos del proyecto | 🟡 |
-| ThingSpeak con 10 mediciones | Captura + URL pública | 🔴 |
+| ThingSpeak con 10 mediciones | Captura + URL pública | 🟡 |
 | Supabase con 10 registros | Captura | 🔴 |
 | Prueba de integración | Capturas comparativas | 🔴 |
 | Enlaces públicos | Wokwi + ThingSpeak | 🔴 |

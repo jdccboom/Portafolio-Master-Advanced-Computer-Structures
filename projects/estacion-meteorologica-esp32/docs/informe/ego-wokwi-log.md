@@ -112,3 +112,13 @@ Los scripts de automatización usados durante las rondas de ego se conservan en 
 - Se generó `libraries.txt` dentro del proyecto Wokwi.
 - La anon key permanece como `REEMPLAZAR_SUPABASE_ANON_KEY` en el código público.
 - Se entregó el control al usuario para que configure la clave directamente en Wokwi y ejecute la validación REST.
+
+### Paso 13 — Evidencia y primera versión del informe
+
+- Se retomó la ejecución del segundo proyecto público en Wokwi.
+- Wi-Fi: conectado a `Wokwi-GUEST`.
+- DHT22: `Temperatura: 24.00 C` y `Humeda: 55.00 %`.
+- ThingSpeak: HTTP `200`, lectura aceptada.
+- Supabase: HTTP `-1` sin cuerpo de respuesta; queda como incidencia técnica pendiente.
+- Evidencia capturada: `evidencias/wokwi-supabase-running-v1.png`.
+- El informe fue actualizado como primera versión, diferenciando validaciones confirmadas y pendientes.
