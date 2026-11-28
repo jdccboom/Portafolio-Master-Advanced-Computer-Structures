@@ -89,6 +89,10 @@ Las claves Wi-Fi, ThingSpeak y Supabase deben reemplazarse por placeholders o ex
 **Captura de la tabla y sus campos:** pendiente.  
 **Captura con mínimo 10 registros:** pendiente.
 
+**Endpoint REST configurado:** `https://dkkvlkgzpopfqcojtzgw.supabase.co/rest/v1/BIUEstacionMetrodologicaSupabase`.
+
+El firmware enviará `temperature` y `humidity` mediante `POST`; `measured_at` se deja a cargo del valor por defecto de la tabla. La anon key se configura únicamente durante la ejecución y no se versiona.
+
 ## 7. Prueba de integración
 
 La prueba debe demostrar la siguiente secuencia:

@@ -22,11 +22,19 @@ DHTesp dhtSensor;
 const char* thingSpeakApiKey = "REEMPLAZAR_API_KEY";
 const char* thingSpeakUrl = "https://api.thingspeak.com/update";
 
+// ===============================
+// Supabase REST API
+// ===============================
+// No publicar la anon key real en Git ni en el proyecto público de Wokwi.
+const char* supabaseApiKey = "REEMPLAZAR_SUPABASE_ANON_KEY";
+const char* supabaseUrl = "https://dkkvlkgzpopfqcojtzgw.supabase.co/rest/v1/BIUEstacionMetrodologicaSupabase";
+
 constexpr unsigned long MEASUREMENT_INTERVAL_MS = 20000;
 constexpr unsigned long WIFI_TIMEOUT_MS = 15000;
 
 void connectToWiFi();
 void enviarThingSpeak(float Temperatura, float Humeda);
+void enviarSupabase(float Temperatura, float Humeda);
 
 void setup() {
   Serial.begin(115200);
@@ -59,6 +67,12 @@ void loop() {
     enviarThingSpeak(Temperatura, Humeda);
   } else if (String(thingSpeakApiKey) == "REEMPLAZAR_API_KEY") {
     Serial.println("ThingSpeak omitido: falta configurar la API key");
+  }
+
+  if (WiFi.status() == WL_CONNECTED && String(supabaseApiKey) != "REEMPLAZAR_SUPABASE_ANON_KEY") {
+    enviarSupabase(Temperatura, Humeda);
+  } else if (String(supabaseApiKey) == "REEMPLAZAR_SUPABASE_ANON_KEY") {
+    Serial.println("Supabase omitido: falta configurar la anon key");
   }
 
   delay(MEASUREMENT_INTERVAL_MS);
@@ -114,6 +128,39 @@ void enviarThingSpeak(float Temperatura, float Humeda) {
     }
   } else {
     Serial.println("Error de conexión con ThingSpeak");
+  }
+
+  http.end();
+}
+
+void enviarSupabase(float Temperatura, float Humeda) {
+  WiFiClientSecure client;
+  client.setInsecure(); // Solo para la simulación de Wokwi.
+
+  HTTPClient http;
+  if (!http.begin(client, supabaseUrl)) {
+    Serial.println("No se pudo iniciar la conexión con Supabase");
+    return;
+  }
+
+  http.addHeader("apikey", supabaseApiKey);
+  http.addHeader("Authorization", String("Bearer ") + supabaseApiKey);
+  http.addHeader("Content-Type", "application/json");
+  http.addHeader("Prefer", "return=minimal");
+
+  // Columnas esperadas: temperature, humidity y measured_at con valor por defecto.
+  const String payload = String("{\"temperature\":") + String(Temperatura, 2) +
+                         String(",\"humidity\":") + String(Humeda, 2) + "}";
+  const int httpCode = http.POST(payload);
+
+  Serial.print("Supabase HTTP Code: ");
+  Serial.println(httpCode);
+
+  if (httpCode == HTTP_CODE_CREATED || httpCode == HTTP_CODE_OK) {
+    Serial.println("Registro guardado en Supabase");
+  } else {
+    Serial.print("Supabase respuesta: ");
+    Serial.println(http.getString());
   }
 
   http.end();

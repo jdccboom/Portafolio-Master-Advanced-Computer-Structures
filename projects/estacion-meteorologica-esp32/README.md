@@ -17,6 +17,7 @@ Capturar temperatura y humedad, procesar las lecturas en el ESP32 y enviarlas a 
 - Simular el circuito ESP32 + DHT22 en Wokwi.
 - Leer temperatura y humedad en intervalos definidos.
 - Configurar el envío de datos a ThingSpeak.
+- Persistir las lecturas en Supabase mediante su API REST.
 - Validar que los datos lleguen correctamente al canal.
 - Documentar la arquitectura, configuración y resultados.
 
@@ -37,6 +38,8 @@ DHT22 ──> ESP32 ── Wi-Fi ──> ThingSpeak
 - Arduino IDE o entorno compatible
 
 En ThingSpeak, `field1` corresponde a `Temperatura` y `field2` corresponde a `Humeda`.
+
+Supabase utiliza el endpoint REST de la tabla `BIUEstacionMetrodologicaSupabase`. El firmware envía `temperature` y `humidity`; la columna `measured_at` debe tener un valor por defecto basado en la hora actual.
 
 ## Organización del entorno
 
@@ -94,6 +97,8 @@ La configuración debe separar valores públicos de credenciales:
 | Contraseña de Wi-Fi real | Conectar hardware físico | No |
 | `THINGSPEAK_CHANNEL_ID` | Identificar el canal | Sí, si se considera público |
 | `THINGSPEAK_WRITE_API_KEY` | Publicar lecturas | No |
+| `SUPABASE_ANON_KEY` | Insertar lecturas mediante REST | No |
+| `SUPABASE_REST_URL` | Endpoint REST de la tabla | Sí |
 | Intervalo de envío | Controlar la frecuencia de publicación | Sí |
 
 No se deben escribir claves reales en `sketch.ino`, capturas, colecciones de Postman ni commits. Se preparará un `.env.example` con nombres de variables y valores ficticios, y los archivos locales con secretos deberán quedar fuera del control de versiones.
@@ -141,6 +146,7 @@ El material de estudio se encuentra en la carpeta `Semana 2/` del espacio de tra
 - [ ] Crear el código inicial del ESP32.
 - [ ] Ejecutar la simulación en Wokwi.
 - [ ] Configurar el canal y las credenciales de ThingSpeak mediante variables seguras.
+- [ ] Configurar la anon key de Supabase únicamente durante la validación, sin subirla a Git.
 - [ ] Validar las lecturas y documentar evidencias.
 - [ ] Actualizar el estado del proyecto con resultados reales.
 
