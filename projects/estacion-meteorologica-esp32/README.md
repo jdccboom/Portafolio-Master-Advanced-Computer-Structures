@@ -47,23 +47,27 @@ Wokwi permitirá validar el circuito y el comportamiento del programa sin depend
 ```text
 estacion-meteorologica-esp32/
 ├── README.md
-├── sketch.ino              # programa del ESP32
+├── platformio.ini          # placa, framework y versiones de librerías
+├── src/main.cpp            # programa del ESP32
 ├── diagram.json            # circuito ESP32 + DHT22 en Wokwi
+├── wokwi.toml              # firmware compilado que ejecuta Wokwi
 ├── libraries.txt           # librerías usadas por Wokwi
 ├── docs/                   # arquitectura, capturas y resultados
 └── .env.example            # parámetros de configuración sin secretos
 ```
 
-### Entorno local opcional: Arduino IDE o Arduino CLI
+### Entorno local: PlatformIO
 
-Se podrá compilar y cargar el programa localmente cuando exista hardware físico. Para evitar diferencias entre entornos, se deben registrar la placa seleccionada, la versión del core ESP32 y las versiones de las librerías.
+PlatformIO será el compilador local de referencia. La configuración queda declarada en `platformio.ini`, incluyendo la plataforma ESP32, la placa `esp32dev`, el framework Arduino, la velocidad del monitor serial y las versiones de las librerías. También permitirá compilar y cargar el programa cuando exista hardware físico.
+
+Arduino IDE o Arduino CLI pueden utilizarse como alternativas, pero cualquier diferencia de versiones o configuración deberá documentarse.
 
 ## Dependencias
 
 ### Software
 
 - Wokwi para la simulación.
-- Arduino IDE 2.x o Arduino CLI para compilación local.
+- PlatformIO para VS Code o PlatformIO CLI para compilación local.
 - Core de placas ESP32 para Arduino.
 - Git para control de versiones.
 - Postman, únicamente para validar o consultar la API de ThingSpeak si resulta necesario.
@@ -75,7 +79,19 @@ Se podrá compilar y cargar el programa localmente cuando exista hardware físic
 - `WiFi`, incluida en el core ESP32.
 - `HTTPClient`, incluida en el core ESP32, para publicar datos mediante HTTP.
 
-Las versiones exactas se fijarán después de compilar el primer sketch. La lista final debe quedar declarada en `libraries.txt` y/o en la documentación de instalación.
+Las versiones están fijadas inicialmente en `platformio.ini`. `libraries.txt` conserva los nombres de las mismas librerías para que Wokwi pueda resolverlas al trabajar con su flujo de compilación.
+
+## Comandos de trabajo
+
+Ejecutar desde la carpeta del proyecto:
+
+```bash
+pio run                         # compilar el firmware
+pio run -t clean                # limpiar artefactos locales
+pio device monitor -b 115200   # monitor serial con hardware físico
+```
+
+Después de compilar, iniciar el simulador desde VS Code con **Wokwi: Start Simulator** y seleccionar `diagram.json`. Wokwi no compila el programa: carga el firmware indicado por `wokwi.toml`, por eso la compilación debe realizarse antes de iniciar la simulación.
 
 ## Configuración y secretos
 
@@ -99,7 +115,10 @@ No se deben escribir claves reales en `sketch.ino`, capturas, colecciones de Pos
 - [ ] Confirmar los campos del canal: temperatura, humedad y, si aplica, estado de conexión.
 - [ ] Definir el comportamiento ante lecturas inválidas o pérdida de Wi-Fi.
 - [ ] Fijar versiones del core ESP32 y de las librerías.
-- [ ] Crear el diagrama Wokwi y verificar el cableado.
+- [x] Crear la configuración inicial de PlatformIO y Wokwi.
+- [x] Crear el circuito inicial ESP32 + DHT22.
+- [ ] Compilar y ejecutar la primera simulación.
+- [ ] Verificar el cableado y la lectura del sensor.
 - [ ] Decidir qué evidencias se conservarán: serial monitor, gráficas de ThingSpeak, capturas y respuestas de API.
 
 ## Criterios de validación

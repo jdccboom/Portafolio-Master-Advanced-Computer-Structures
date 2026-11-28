@@ -3,7 +3,6 @@
 !.env.example
 
 # Configuración local y credenciales
-wokwi.toml
 secrets.h
 
 # Artefactos de compilación
