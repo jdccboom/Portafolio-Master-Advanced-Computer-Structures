@@ -104,3 +104,11 @@ Los scripts de automatización usados durante las rondas de ego se conservan en 
 - URL pública: https://wokwi.com/projects/481974682365171713
 - El proyecto quedó creado desde la plantilla ESP32 y se continuará con la carga del circuito DHT22, las librerías y el firmware de persistencia.
 - No se cargaron API keys durante la creación.
+
+### Paso 12 — Configurar firmware y circuito del proyecto Supabase
+
+- Se cargaron `sketch.ino` y `diagram.json` desde la configuración local segura.
+- Se instaló mediante Library Manager la librería `DHT sensor library for ESPx`.
+- Se generó `libraries.txt` dentro del proyecto Wokwi.
+- La anon key permanece como `REEMPLAZAR_SUPABASE_ANON_KEY` en el código público.
+- Se entregó el control al usuario para que configure la clave directamente en Wokwi y ejecute la validación REST.
