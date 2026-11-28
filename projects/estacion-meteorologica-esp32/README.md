@@ -131,6 +131,10 @@ El proyecto podrá pasar de planificación a implementación validada cuando:
 4. Se documente al menos una evidencia de cada validación.
 5. El proyecto pueda ejecutarse siguiendo únicamente este README y el archivo `.env.example`.
 
+## Informe académico
+
+La plantilla exige evidencias de Wokwi, ThingSpeak y Supabase, además de un diagrama de arquitectura y una prueba de integración. El borrador del informe se encuentra en [`docs/informe/Informe_Semana_2.md`](docs/informe/Informe_Semana_2.md) y se completará con capturas reales y enlaces públicos después de validar el flujo completo.
+
 ## Material de referencia
 
 El material de estudio se encuentra en la carpeta `Semana 2/` del espacio de trabajo:

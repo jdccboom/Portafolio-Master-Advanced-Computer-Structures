@@ -1,0 +1,131 @@
+# CSE6012 – Advanced Computer Structures
+
+## Asignación 1 – Perfil del caso de estudio
+
+**Estudiante:** Juan David Cortes Cortes  
+**Fecha de entrega:** 28 de noviembre de 2026  
+**Proyecto:** Estación meteorológica IoT con ESP32, DHT22, ThingSpeak y Supabase  
+**Estado:** En construcción
+
+> Este documento es el borrador de trabajo del informe PDF. Las capturas y enlaces se incorporarán únicamente después de validar el proyecto desarrollado.
+
+## 1. Descripción breve del proyecto
+
+### Objetivo
+
+Desarrollar una estación meteorológica IoT capaz de capturar temperatura y humedad mediante un ESP32 y un sensor DHT22, publicar las mediciones en ThingSpeak y almacenarlas en Supabase para su consulta y análisis.
+
+### Tecnologías utilizadas
+
+- ESP32 y sensor DHT22.
+- Wokwi para la simulación reproducible.
+- PlatformIO/Arduino para compilar el firmware.
+- Wi-Fi para la comunicación del dispositivo.
+- ThingSpeak para visualización pública.
+- Supabase para persistencia de registros.
+
+## 2. Diagrama de arquitectura
+
+El diagrama final debe elaborarse en draw.io e incluir:
+
+```text
+DHT22 → ESP32 → Wi-Fi → ThingSpeak
+                    └→ Supabase
+```
+
+**Evidencia pendiente:** insertar captura o exportación del diagrama draw.io.
+
+## 3. Simulación en Wokwi
+
+### Procedimiento
+
+1. Compilar el firmware con PlatformIO.
+2. Abrir `diagram.json` en Wokwi.
+3. Ejecutar la simulación.
+4. Modificar los valores simulados del DHT22.
+5. Registrar las lecturas en el monitor serial.
+
+**URL pública del proyecto Wokwi:** pendiente.  
+**Captura del circuito completo:** pendiente.  
+**Captura del monitor serial:** pendiente.
+
+## 4. Código fuente
+
+El informe final debe incluir como texto, sin secretos:
+
+- `src/main.cpp` o `sketch.ino`.
+- `diagram.json`.
+- `libraries.txt`.
+- Cualquier archivo adicional utilizado.
+
+Las claves Wi-Fi, ThingSpeak y Supabase deben reemplazarse por placeholders o excluirse.
+
+## 5. ThingSpeak
+
+### Configuración requerida
+
+- Canal público creado.
+- Campo de temperatura.
+- Campo de humedad.
+- Al menos 10 mediciones generadas por este proyecto.
+
+**URL pública del canal:** pendiente.  
+**Captura de configuración:** pendiente.  
+**Captura de gráficos con 10 mediciones:** pendiente.
+
+## 6. Supabase
+
+### Tabla propuesta
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| `id` | `bigint` | Identificador del registro |
+| `temperature` | `numeric` | Temperatura en grados Celsius |
+| `humidity` | `numeric` | Humedad relativa en porcentaje |
+| `measured_at` | `timestamptz` | Fecha y hora de la medición |
+
+**Captura de la tabla y sus campos:** pendiente.  
+**Captura con mínimo 10 registros:** pendiente.
+
+## 7. Prueba de integración
+
+La prueba debe demostrar la siguiente secuencia:
+
+```text
+Cambio de valores DHT22 en Wokwi
+              ↓
+Lectura visible en monitor serial
+              ↓
+Nuevo punto en ThingSpeak
+              ↓
+Nuevo registro en Supabase
+```
+
+| Prueba | Resultado esperado | Evidencia |
+|---|---|---|
+| Cambiar temperatura en Wokwi | ThingSpeak refleja el nuevo valor | Pendiente |
+| Cambiar humedad en Wokwi | ThingSpeak refleja el nuevo valor | Pendiente |
+| Enviar una medición | Supabase almacena temperatura, humedad y fecha | Pendiente |
+| Enviar 10 mediciones | Ambas plataformas muestran datos del proyecto | Pendiente |
+
+## 8. Conclusiones
+
+Pendiente de completar después de validar la simulación, la publicación en ThingSpeak y el almacenamiento en Supabase. Se describirán los resultados, las dificultades encontradas y las decisiones tomadas para resolverlas.
+
+## 9. Matriz de evidencias
+
+| Requisito de la plantilla | Archivo o captura | Estado |
+|---|---|:---:|
+| Portada | Este informe | 🟡 |
+| Descripción del proyecto | Sección 1 | ✅ |
+| Arquitectura draw.io | `docs/arquitectura/` | 🔴 |
+| Circuito Wokwi | Captura del simulador | 🔴 |
+| Monitor serial | Captura del simulador | 🔴 |
+| Código fuente | Archivos del proyecto | 🟡 |
+| ThingSpeak con 10 mediciones | Captura + URL pública | 🔴 |
+| Supabase con 10 registros | Captura | 🔴 |
+| Prueba de integración | Capturas comparativas | 🔴 |
+| Enlaces públicos | Wokwi + ThingSpeak | 🔴 |
+| Conclusiones | Sección 8 | 🔴 |
+
+**Leyenda:** ✅ completo · 🟡 en progreso · 🔴 pendiente.
