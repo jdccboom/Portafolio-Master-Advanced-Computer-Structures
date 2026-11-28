@@ -1,0 +1,10 @@
+const task = await taskSpace(2);
+const page = task.page("p1");
+await page.click("@176", { label: "open sketch editor" });
+await page.waitForTimeout(300);
+await page.focus('textarea[aria-label="Editor content;Press Alt+F1 for Accessibility Options."]');
+await page.press('textarea[aria-label="Editor content;Press Alt+F1 for Accessibility Options."]', "Control+Enter");
+await page.waitForTimeout(5000);
+console.log({ pages: (await task.pages()).map((item) => ({ label: item.label, url: item.url() })) });
+console.log({ tabs: await task.tabs() });
+console.log(await page.snapshot({ scope: "full_page" }));

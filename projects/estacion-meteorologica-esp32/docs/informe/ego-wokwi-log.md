@@ -4,6 +4,8 @@ Proyecto: Estación meteorológica ESP32 + DHT22
 Rama: `feature/estacion-meteorologica-esp32`  
 Fecha de inicio: 28 de noviembre de 2026
 
+Los scripts de automatización usados durante las rondas de ego se conservan en [`tools/ego/`](../../tools/ego/).
+
 ## Registro
 
 ### Paso 01 — Abrir ego lite y verificar Wokwi
