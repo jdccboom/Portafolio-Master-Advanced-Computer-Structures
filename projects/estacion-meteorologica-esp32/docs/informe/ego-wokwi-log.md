@@ -86,4 +86,13 @@ Los scripts de automatización usados durante las rondas de ego se conservan en 
 - Se agregaron prototipos y validaciones para la conexión HTTP con ThingSpeak.
 - La API key quedó como `REEMPLAZAR_API_KEY`; no se almacenan credenciales reales.
 - Las variables del sketch se ajustaron a `Temperatura` y `Humeda`; se envían como `field1` y `field2`.
-- Pendiente: pegar el sketch corregido en Wokwi después de retirar la clave expuesta y configurar la credencial de forma segura.
+
+### Paso 10 — Simulación Wokwi funcionando y evidencia
+
+- El proyecto público compiló y ejecutó correctamente en Wokwi Online.
+- El ESP32 se conectó a `Wokwi-GUEST` y el monitor serial confirmó la conexión Wi-Fi.
+- El DHT22 entregó `Temperatura: 24.00 C` y `Humeda: 55.00 %`.
+- ThingSpeak respondió con código HTTP `200` y aceptó las lecturas (`ThingSpeak respuesta: 7` durante la captura).
+- Evidencia final recortada, sin el editor ni la credencial visible: `evidencias/wokwi-evidencia-monitor-serial-recortada.png`.
+- Evidencias auxiliares del estado completo: `evidencias/wokwi-evidencia-estado-actual.png` y `evidencias/wokwi-monitor-serial-funcionando.png`.
+- Nota de seguridad: la clave de ThingSpeak aún aparece en el sketch público observado en Wokwi. Debe rotarse y reemplazarse por un mecanismo seguro antes de publicar la versión definitiva.

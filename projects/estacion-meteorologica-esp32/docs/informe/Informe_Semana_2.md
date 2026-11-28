@@ -5,7 +5,7 @@
 **Estudiante:** Juan David Cortes Cortes  
 **Fecha de entrega:** 28 de noviembre de 2026  
 **Proyecto:** Estación meteorológica IoT con ESP32, DHT22, ThingSpeak y Supabase  
-**Estado:** En construcción
+**Estado:** Simulación Wokwi validada; integración completa en construcción
 
 > Este documento es el borrador de trabajo del informe PDF. Las capturas y enlaces se incorporarán únicamente después de validar el proyecto desarrollado.
 
@@ -45,10 +45,9 @@ DHT22 → ESP32 → Wi-Fi → ThingSpeak
 5. Registrar las lecturas en el monitor serial.
 
 **URL pública del proyecto Wokwi:** https://wokwi.com/projects/481969178598931457  
-**Captura del circuito completo:** preliminar; el canvas de ego permanece negro.  
-**Captura del monitor serial:** pendiente.
+**Captura del circuito y monitor serial:** [wokwi-evidencia-monitor-serial-recortada.png](evidencias/wokwi-evidencia-monitor-serial-recortada.png). La evidencia muestra el ESP32 conectado al DHT22, Wi-Fi conectado y lecturas seriales de `24.00 C` y `55.00 %`.
 
-> Incidencia de seguridad: el sketch público contiene una clave de escritura de ThingSpeak. La integración no debe continuar hasta rotar esa clave y retirar la credencial del código público.
+> Incidencia de seguridad: la simulación funcional fue validada, pero la clave de escritura de ThingSpeak todavía aparece en el sketch público observado. Antes de la publicación definitiva se debe rotar la clave y retirarla del código público.
 
 ## 4. Código fuente
 
@@ -120,8 +119,8 @@ Pendiente de completar después de validar la simulación, la publicación en Th
 | Portada | Este informe | 🟡 |
 | Descripción del proyecto | Sección 1 | ✅ |
 | Arquitectura draw.io | `docs/arquitectura/` | 🔴 |
-| Circuito Wokwi | Captura del simulador | 🔴 |
-| Monitor serial | Captura del simulador | 🔴 |
+| Circuito Wokwi | `evidencias/wokwi-evidencia-monitor-serial-recortada.png` | ✅ |
+| Monitor serial | `evidencias/wokwi-evidencia-monitor-serial-recortada.png` | ✅ |
 | Código fuente | Archivos del proyecto | 🟡 |
 | ThingSpeak con 10 mediciones | Captura + URL pública | 🔴 |
 | Supabase con 10 registros | Captura | 🔴 |
