@@ -23,4 +23,7 @@ flowchart LR
 - [Variables del Thing](docs/evidencias/arduino-thing.png).
 - [Dashboard antes de la prueba](docs/evidencias/arduino-dashboard-inicial.png).
 
-El dashboard inicial tiene tres widgets de humedad y aún no muestra lecturas. Quedan pendientes la comprobación de telemetría en vivo, la integración con Firebase Realtime Database y el informe.
+- [Compilación exitosa en PlatformIO](docs/evidencias/compilacion-platformio.txt).
+- [Prueba del DHT22 en Wokwi](docs/evidencias/wokwi-prueba-dht22.png), con [lecturas del monitor serial](docs/evidencias/wokwi-serial.txt) y [sketch de diagnóstico](docs/evidencias/prueba-dht22.ino).
+
+El firmware de la estación compiló para el ESP32. En Wokwi, con el mismo circuito y un sketch de diagnóstico dedicado al sensor, el monitor serial registró 24.0 °C y 55.0 %, y luego 27.5 °C y 65.0 % al cambiar el DHT22. El dashboard tiene indicadores y gráficas de temperatura y humedad. Al revisar el dashboard todavía no había telemetría. Quedan pendientes la comprobación de Arduino Cloud con el firmware completo, la integración con Firebase Realtime Database y el informe.

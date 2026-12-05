@@ -1,0 +1,9 @@
+PlatformIO - entorno esp32dev
+
+PLATFORM: Espressif 32 (6.9.0) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+|-- ArduinoIoTCloud @ 2.10.0
+|-- DHT sensor library @ 1.4.6
+RAM:   [==        ]  15.1% (used 49548 bytes from 327680 bytes)
+Flash: [========  ]  76.4% (used 1001965 bytes from 1310720 bytes)
+======================== [SUCCESS] Took 435.42 seconds ========================
