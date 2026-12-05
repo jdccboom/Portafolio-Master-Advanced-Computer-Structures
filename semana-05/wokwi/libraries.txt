@@ -1,0 +1,4 @@
+ArduinoIoTCloud
+Arduino_ConnectionHandler
+DHT sensor library
+Adafruit Unified Sensor

@@ -1,0 +1,7 @@
+﻿arduino_secrets.h
+secrets.h
+.env
+.env.*
+serviceAccountKey.json
+.pio/
+/wokwi/sketch.ino.cpp

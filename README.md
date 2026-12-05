@@ -36,6 +36,7 @@ Los proyectos se organizan como entregables independientes y se desarrollan en r
 | Proyecto | Descripción | Tecnologías |
 |---|---|---|
 | [Estación meteorológica ESP32](projects/estacion-meteorologica-esp32/) | Lectura de temperatura y humedad con publicación en ThingSpeak | ESP32 · DHT22 · Wokwi · ThingSpeak |
+| [Semana 05 · Estación meteorológica en la nube](semana-05/) | ESP32 y DHT22 con visualización en Arduino Cloud | ESP32 · DHT22 · Wokwi · Arduino Cloud |
 
 ## Flujo de trabajo estándar
 
