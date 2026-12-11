@@ -55,9 +55,9 @@ La documentación queda en `http://localhost:8000/docs`. Las fechas son ISO `YYY
 4. Probar un periodo vacío y detener la API para verificar mensajes de ausencia y conexión.
 5. Confirmar que POST/PUT/DELETE siguen protegidos por JWT en el backend de la práctica anterior.
 
-## Limitación conocida
+## Datos locales de demostración
 
-El backend incluido deja explícito el contrato y el CORS, pero `reading_query` y el agregado diario son el punto de acoplamiento con el esquema MySQL de la práctica anterior. Esto evita inventar nombres de tablas o credenciales que no están presentes en este workspace.
+El backend incluido carga lecturas sintéticas para `ESP32-DHT22-01` y `ESP32-DHT22-02`, suficientes para revisar tarjetas, gráficos, filtros y paginación sin depender de MySQL. Estos datos viven en memoria y se regeneran al reiniciar la API; para producción se debe reemplazar `DEMO_READINGS` y `filtered_readings` por consultas SQLAlchemy contra el esquema MySQL de la práctica anterior.
 
 ## Atribución
 
