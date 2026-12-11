@@ -1,0 +1,64 @@
+# Dashboard meteorológico React
+
+Dashboard responsive para la estación ESP32–DHT22. Se adaptó el patrón visual de la plantilla Dashboard de [MUI](https://mui.com/material-ui/getting-started/templates/dashboard/) (licencia MIT), con navegación reducida al contexto de monitoreo y sin formulario de inicio de sesión.
+
+## Qué entrega
+
+- Selección de dispositivo y filtros `fecha_inicial`, `fecha_final`.
+- Tarjetas de temperatura, humedad, última lectura y dispositivo.
+- Gráficos Recharts de temperatura, humedad y promedios diarios.
+- Tabla histórica con paginación, estados de carga, error y periodo sin datos.
+- Actualización manual y automática cada 60 segundos (`VITE_REFRESH_INTERVAL_MS`).
+- Cliente `fetch` sin encabezado `Authorization`; las operaciones protegidas del backend anterior no se modifican.
+
+## Arquitectura
+
+```text
+ESP32 / Wokwi ── JWT ──> FastAPI ──> MySQL
+                              ▲          │
+                              └── GET público ── React + MUI + Recharts
+```
+
+La respuesta pública únicamente contiene `id`, `sensor_id`, `measured_at`, `temperature` y `humidity`. El adaptador de persistencia debe implementar `reading_query` y el agregado diario con SQLAlchemy usando la tabla existente.
+
+## Ejecución
+
+### Frontend
+
+```powershell
+cd frontend
+Copy-Item .env.example .env
+npm install
+npm run dev
+```
+
+Variables: `VITE_API_URL`, `VITE_DEFAULT_SENSOR_ID` y `VITE_REFRESH_INTERVAL_MS`.
+
+### API
+
+```powershell
+cd backend
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+uvicorn app.main:app --reload --port 8000
+```
+
+La documentación queda en `http://localhost:8000/docs`. Las fechas son ISO `YYYY-MM-DD`; el intervalo incluye ambos días. `page` inicia en 1 y `page_size` acepta de 1 a 100.
+
+## Validación
+
+1. Confirmar que las tres solicitudes React no envían `Authorization` en DevTools.
+2. Consultar los tres endpoints desde Postman con `sensor_id`.
+3. Crear una lectura desde Wokwi con JWT y verificar que aparece al pulsar actualizar.
+4. Probar un periodo vacío y detener la API para verificar mensajes de ausencia y conexión.
+5. Confirmar que POST/PUT/DELETE siguen protegidos por JWT en el backend de la práctica anterior.
+
+## Limitación conocida
+
+El backend incluido deja explícito el contrato y el CORS, pero `reading_query` y el agregado diario son el punto de acoplamiento con el esquema MySQL de la práctica anterior. Esto evita inventar nombres de tablas o credenciales que no están presentes en este workspace.
+
+## Atribución
+
+La composición visual parte del template Dashboard de Material UI, distribuido bajo MIT. Recharts y Material UI se usan como dependencias open source.
