@@ -31,6 +31,7 @@ class Reading(BaseModel):
     measured_at: datetime
     temperature: float
     humidity: float
+    presion: float | None = None
 
 
 class Page(BaseModel):
@@ -110,7 +111,7 @@ def date_range(fecha_inicial: date | None, fecha_final: date | None) -> tuple[da
 
 def supabase_filters(sensor_id: str, start: datetime | None, end: datetime | None) -> list[tuple[str, str]]:
     filters: list[tuple[str, str]] = [
-        ("select", "id,created_at,temp,humedad,id_sensor"),
+        ("select", "id,created_at,temp,presion,humedad,id_sensor"),
         ("id_sensor", f"eq.{resolve_sensor_id(sensor_id)}"),
     ]
     if start:
@@ -131,6 +132,7 @@ def supabase_to_reading(row: dict[str, Any]) -> Reading | None:
         measured_at=measured_at,
         temperature=float(row["temp"]),
         humidity=float(row["humedad"]),
+        presion=float(row["presion"]) if row.get("presion") is not None else None,
     )
 
 
