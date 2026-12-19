@@ -22,4 +22,3 @@ services:
         value: "false"
       - key: PYTHON_VERSION
         value: 3.13.1
-        sync: false
