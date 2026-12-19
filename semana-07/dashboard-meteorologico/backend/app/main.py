@@ -7,7 +7,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 app = FastAPI(title="WeatherPulse API", version="1.0.0")
-app.add_middleware(CORSMiddleware, allow_origins=[getenv("FRONTEND_ORIGIN", "http://localhost:5173")], allow_credentials=False, allow_methods=["GET"], allow_headers=["*"])
+configured_origins = getenv("FRONTEND_ORIGINS", getenv("FRONTEND_ORIGIN", "http://localhost:5173"))
+allowed_origins = [origin.strip() for origin in configured_origins.split(",") if origin.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=allowed_origins, allow_credentials=False, allow_methods=["GET"], allow_headers=["*"])
 
 class Reading(BaseModel):
     id: int
@@ -54,6 +56,11 @@ def build_demo_readings() -> list[Reading]:
 
 
 DEMO_READINGS = build_demo_readings()
+
+
+@app.get("/health", tags=["operación"])
+def health() -> dict[str, str]:
+    return {"status": "ok"}
 
 
 def filtered_readings(sensor_id: str, start: datetime | None, end: datetime | None) -> list[Reading]:

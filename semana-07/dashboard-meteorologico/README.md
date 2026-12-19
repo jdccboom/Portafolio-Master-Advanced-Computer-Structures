@@ -47,6 +47,12 @@ uvicorn app.main:app --reload --port 8000
 
 La documentación queda en `http://localhost:8000/docs`. Las fechas son ISO `YYYY-MM-DD`; el intervalo incluye ambos días. `page` inicia en 1 y `page_size` acepta de 1 a 100.
 
+## Despliegue en Render
+
+El repositorio incluye un `render.yaml` en la raíz para desplegar el backend como Web Service. Render debe usar `semana-07/dashboard-meteorologico/backend` como `rootDir`, ejecutar `pip install -r requirements.txt` y arrancar con `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
+
+Configura `FRONTEND_ORIGINS` con la URL pública del frontend, por ejemplo `https://weatherpulse-frontend.onrender.com`. `DATABASE_URL` queda declarada para la integración futura con la base de datos; actualmente el backend utiliza datos locales de demostración en memoria, descritos en la sección correspondiente.
+
 ## Validación
 
 1. Confirmar que las tres solicitudes React no envían `Authorization` en DevTools.
