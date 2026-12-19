@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: weatherpulse-frontend
+    runtime: static
+    rootDir: semana-07/dashboard-meteorologico/frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+      - key: VITE_DEFAULT_SENSOR_ID
+        value: ESP32-DHT22-01
+      - key: VITE_REFRESH_INTERVAL_MS
+        value: "60000"

@@ -34,6 +34,12 @@ npm run dev
 
 Variables: `VITE_API_URL`, `VITE_DEFAULT_SENSOR_ID` y `VITE_REFRESH_INTERVAL_MS`.
 
+## Despliegue del frontend en Render
+
+La rama de despliegue del frontend incluye un `render.yaml` en la raíz. El servicio debe usar `semana-07/dashboard-meteorologico/frontend` como `rootDir`, ejecutar `npm ci && npm run build` y publicar `dist` como `staticPublishPath`.
+
+Define `VITE_API_URL` con la URL pública del backend más el prefijo `/api`, por ejemplo `https://weatherpulse-backend.onrender.com/api`. Las variables `VITE_*` se incorporan durante el build del sitio estático, por lo que cualquier cambio requiere volver a desplegar.
+
 ### API
 
 ```powershell
