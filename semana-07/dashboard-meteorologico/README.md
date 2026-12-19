@@ -51,7 +51,7 @@ La documentación queda en `http://localhost:8000/docs`. Las fechas son ISO `YYY
 
 El repositorio incluye un `render.yaml` en la raíz para desplegar el backend como Web Service. Render debe usar `semana-07/dashboard-meteorologico/backend` como `rootDir`, ejecutar `pip install -r requirements.txt` y arrancar con `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
 
-Configura `FRONTEND_ORIGINS` con la URL pública del frontend, por ejemplo `https://weatherpulse-frontend.onrender.com`. `DATABASE_URL` queda declarada para la integración futura con la base de datos; actualmente el backend utiliza datos locales de demostración en memoria, descritos en la sección correspondiente.
+Configura `FRONTEND_ORIGINS` con la URL pública del frontend, `SUPABASE_URL`, `SUPABASE_KEY` y, si aplica, `SUPABASE_SENSOR_LABELS`. El backend consulta la tabla `datos_sensor` de Supabase y transforma `created_at`, `temp`, `humedad` e `id_sensor` al contrato público del dashboard. `USE_DEMO_DATA=true` queda disponible solo para una demostración local explícita; en Render debe permanecer en `false`.
 
 ## Validación
 

@@ -10,5 +10,16 @@ services:
     envVars:
       - key: FRONTEND_ORIGINS
         sync: false
-      - key: DATABASE_URL
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: SUPABASE_TABLE
+        value: datos_sensor
+      - key: SUPABASE_SENSOR_LABELS
+        value: 1=ESP32-DHT22-01,2=ESP32-DHT22-02
+      - key: USE_DEMO_DATA
+        value: "false"
+      - key: PYTHON_VERSION
+        value: 3.13.1
         sync: false
