@@ -1,12 +1,9 @@
 """Authentication against Supabase Auth; no locally issued or decoded user JWTs."""
 
-from base64 import urlsafe_b64decode
 from json import JSONDecodeError, dumps, loads
-from os import getenv
 from typing import Annotated, Any
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import Request
 
 from fastapi import APIRouter, Depends, HTTPException, Request as FastAPIRequest, Response
 from fastapi.exceptions import RequestValidationError
@@ -14,6 +11,10 @@ from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field, SecretStr, StringConstraints, ValidationError, field_validator
+
+from app.infrastructure.supabase_connection import (
+    SupabaseConfigurationError, open_request as _open, public_config,
+)
 
 
 class SafeLoginRoute(APIRoute):
@@ -63,53 +64,11 @@ class AuthenticatedUser(BaseModel):
     access_token: SecretStr = Field(exclude=True)
 
 
-def _is_public_api_key(key: str) -> bool:
-    """Classify the configured project key; never use this to authenticate a user."""
-    if key.startswith("sb_publishable_"):
-        return True
-    # Legacy anon keys are JWTs. Inspect the role only to avoid using a
-    # privileged key for Auth; Supabase remains responsible for key validity.
-    try:
-        parts = key.split(".")
-        if len(parts) != 3:
-            return False
-        payload = parts[1] + "=" * (-len(parts[1]) % 4)
-        claims = loads(urlsafe_b64decode(payload))
-        return isinstance(claims, dict) and claims.get("role") == "anon"
-    except (ValueError, UnicodeError):
-        return False
-
-
 def _auth_config() -> tuple[str, str]:
-    url = getenv("SUPABASE_URL", "").strip().rstrip("/")
-    key = (getenv("SUPABASE_AUTH_KEY") or getenv("SUPABASE_KEY", "")).strip()
     try:
-        parsed = urlsplit(url)
-    except ValueError:
+        return public_config()
+    except SupabaseConfigurationError:
         raise HTTPException(503, "Configuración de autenticación no disponible") from None
-    if (
-        parsed.scheme != "https"
-        or not parsed.hostname
-        or parsed.username
-        or parsed.password
-        or parsed.path
-        or parsed.query
-        or parsed.fragment
-        or not _is_public_api_key(key)
-    ):
-        raise HTTPException(503, "Configuración de autenticación no disponible")
-    return url, key
-
-
-class _NoRedirects(HTTPRedirectHandler):
-    """Do not forward credentials or a Bearer token to redirect targets."""
-
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
-
-
-def _open(request: Request):
-    return build_opener(_NoRedirects()).open(request, timeout=15)
 
 
 def _unauthorized() -> HTTPException:

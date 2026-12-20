@@ -13,10 +13,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from app.auth import router as auth_router
+from app.interfaces.http.sensor_routes import router as sensor_router
 
 
 app = FastAPI(title="WeatherPulse API", version="1.0.0")
 app.include_router(auth_router)
+app.include_router(sensor_router)
 configured_origins = getenv("FRONTEND_ORIGINS", getenv("FRONTEND_ORIGIN", "http://localhost:5173"))
 allowed_origins = [origin.strip() for origin in configured_origins.split(",") if origin.strip()]
 app.add_middleware(
