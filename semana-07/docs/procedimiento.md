@@ -6,7 +6,7 @@
 4. Ejecutar `npm install` y `npm run dev`.
 5. Capturar las tarjetas, los tres gráficos, la tabla paginada y las pruebas de filtros.
 6. En Postman repetir las consultas sin JWT y conservar las respuestas como evidencia.
-7. Registrar una lectura mediante el endpoint protegido desde Wokwi; comparar la lectura con MySQL y refrescar el dashboard.
+7. Registrar una lectura mediante el endpoint protegido desde Wokwi; comparar la lectura con la tabla datos_sensor de Supabase (PostgreSQL) y refrescar el dashboard.
 8. Exportar este documento a PDF incorporando las capturas y la contribución de cada integrante.
 
 ## Matriz de pruebas

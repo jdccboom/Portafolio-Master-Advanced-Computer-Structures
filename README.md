@@ -27,6 +27,7 @@ La idea es convertir cada semana de estudio en una evidencia concreta: un protot
 | 03 | Backendless, Supabase y Arduino Cloud | Integración con servicios cloud | 🟡 En progreso |
 | 04 | GPS, Firebase y Google Maps | Geolocalización y visualización de datos | 🟡 En progreso |
 | 07 | Dashboard React para estación meteorológica | Lecturas públicas, gráficos y tabla histórica | 🟡 En progreso |
+| 09 | IoT integrado con FastMCP y LLM | Consolidación, consultas analíticas, Horizon y cliente LLM | 🟡 En progreso |
 
 > La carpeta de cada semana contiene el material de referencia y las guías. Los entregables implementados se organizan en este repositorio como proyectos independientes.
 
@@ -38,7 +39,8 @@ Los proyectos se organizan como entregables independientes y se desarrollan en r
 |---|---|---|
 | [Estación meteorológica ESP32](projects/estacion-meteorologica-esp32/) | Lectura de temperatura y humedad con publicación en ThingSpeak | ESP32 · DHT22 · Wokwi · ThingSpeak |
 | [Semana 05 · Estación meteorológica en la nube](semana-05/) | ESP32 y DHT22 con visualización en Arduino Cloud | ESP32 · DHT22 · Wokwi · Arduino Cloud |
-| [Semana 07 · Dashboard meteorológico](semana-07/) | Dashboard React para consultas públicas de FastAPI y MySQL | React · TypeScript · MUI · Recharts · FastAPI |
+| [Semana 07 · Dashboard meteorológico](semana-07/) | Dashboard React para consultas públicas de FastAPI y Supabase/PostgreSQL | React · TypeScript · MUI · Recharts · FastAPI |
+| [Semana 09 · WeatherPulse + MCP](semana-09/) | Consolidación y plan de integración con herramientas MCP; aún en desarrollo | Wokwi · FastAPI · React · Supabase |
 
 ## Flujo de trabajo estándar
 
